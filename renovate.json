@@ -1,37 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:best-practices",
+    "github>brpaz/renovate-config:node",
     ":automergeMinor",
-    ":prConcurrentLimit10",
-    "workarounds:typesNodeVersioning"
-  ],
-  "labels": ["dependencies"],
-  "reviewers": ["brpaz"],
-  "minimumReleaseAge": "3 days",
-  "vulnerabilityAlerts": {
-    "enabled": true,
-    "labels": ["security"]
-  },
-  "osvVulnerabilityAlerts": true,
-  "packageRules": [
-    {
-      "matchManagers": ["github-actions"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "groupName": "github actions"
-    },
-    {
-      "matchPackageNames": ["node", "@types/node"],
-      "groupName": "node"
-    },
-    {
-      "matchPackageNames": [
-        "react",
-        "react-dom",
-        "@types/react",
-        "@types/react-dom"
-      ],
-      "groupName": "react"
-    }
+    ":prConcurrentLimit10"
   ]
 }
